@@ -1,0 +1,844 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Loop Consultores · Ordenamos tu negocio</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Loop Consultores. Consultoría de gestión y soluciones digitales para PyMEs. Tandil, Buenos Aires.">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500;800&display=swap');
+
+  :root {
+    --terracota:       #c1440e;
+    --terracota-deep:  #a83a0c;
+    --terracota-soft:  #f3dfd2;
+    --petroleo:        #2f4b5c;
+    --petroleo-deep:  #243a48;
+    --gris:            #8a8a8a;
+    --gris-soft:       #c9c9c9;
+    --crema:           #f4f1ee;
+    --crema-deep:      #e8e2d8;
+    --tinta:           #20303a;
+
+    --ease:     cubic-bezier(0.16, 0.84, 0.2, 1);
+    --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+    --ease-soft: cubic-bezier(0.4, 0, 0.1, 1);
+
+    --gutter-x: clamp(20px, 5vw, 88px);
+    --container: 1280px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--crema);
+    color: var(--tinta);
+    font: 500 17px/1.55 'Montserrat', system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  ::selection { background: var(--terracota); color: var(--crema); }
+
+  a { color: inherit; text-decoration: none; }
+  img { display: block; max-width: 100%; }
+  button { font: inherit; }
+  ol, ul { list-style: none; padding: 0; margin: 0; }
+  p { margin: 0; }
+  h1, h2, h3, h4 { margin: 0; font-weight: 800; letter-spacing: -0.02em; color: var(--petroleo); }
+
+  .shell {
+    max-width: var(--container);
+    margin: 0 auto;
+    padding-left: var(--gutter-x);
+    padding-right: var(--gutter-x);
+  }
+
+  /* ─── Eyebrow (consistent across sections) ─── */
+  .eyebrow {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.20em;
+    text-transform: uppercase;
+    color: var(--terracota);
+  }
+
+  /* ─── Header ─── */
+  .site {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 24px;
+    padding-bottom: 24px;
+  }
+  .site__brand img { height: 56px; width: 56px; object-fit: contain; }
+  .site__nav {
+    display: flex;
+    gap: 28px;
+    align-items: center;
+    font-size: 13.5px;
+    font-weight: 500;
+    color: var(--petroleo);
+  }
+  .site__nav a {
+    border-bottom: 1px solid transparent;
+    padding-bottom: 2px;
+    transition: border-color 280ms var(--ease), color 220ms var(--ease);
+  }
+  .site__nav a:hover { color: var(--terracota); }
+  .site__nav .wa {
+    font-variant-numeric: tabular-nums;
+    color: var(--terracota);
+    border-bottom: 1px solid currentColor;
+  }
+  .site__nav .wa:hover { color: var(--terracota-deep); }
+  @media (max-width: 640px) {
+    .site__nav a:not(.wa) { display: none; }
+  }
+
+  /* ─── Hero ─── */
+  .hero {
+    position: relative;
+    padding-top: clamp(64px, 9vw, 128px);
+    padding-bottom: clamp(120px, 16vw, 200px);
+    isolation: isolate;
+  }
+  .hero__inner { max-width: 1080px; }
+  .hero__kicker { margin-bottom: 36px; }
+  .hero__title {
+    font-size: clamp(56px, 11.5vw, 168px);
+    line-height: 0.94;
+    margin: 0 0 36px;
+    letter-spacing: -0.035em;
+  }
+  .hero__title-a { display: block; font-weight: 800; }
+  .hero__title-b {
+    display: block;
+    font-weight: 300;
+    margin-left: clamp(24px, 12vw, 168px);
+    color: var(--petroleo);
+  }
+  .hero__lead {
+    font-size: clamp(18px, 2.2vw, 24px);
+    font-weight: 300;
+    line-height: 1.45;
+    color: var(--petroleo);
+    max-width: 560px;
+    margin-bottom: 44px;
+  }
+  .hero__lead em { font-style: normal; font-weight: 800; }
+  .hero__cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--terracota);
+    letter-spacing: 0.04em;
+    border-bottom: 1px solid currentColor;
+    padding-bottom: 4px;
+    transition: gap 280ms var(--ease), color 220ms var(--ease);
+  }
+  .hero__cta:hover { gap: 16px; color: var(--terracota-deep); }
+  .hero__cta span { display: inline-block; transition: transform 320ms var(--ease); }
+  .hero__cta:hover span { transform: translateY(3px); }
+
+  /* Stamp — el detalle "raro" */
+  .stamp {
+    position: absolute;
+    bottom: clamp(48px, 8vw, 96px);
+    right: clamp(20px, 6vw, 96px);
+    width: clamp(88px, 12vw, 132px);
+    height: clamp(88px, 12vw, 132px);
+    border: 1.5px solid var(--terracota);
+    border-radius: 50%;
+    color: var(--terracota);
+    font-size: clamp(10px, 1vw, 12px);
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    line-height: 1.5;
+    display: grid;
+    place-items: center;
+    text-align: center;
+    transform: rotate(-7deg);
+    animation: stamp-breathe 9s var(--ease-soft) infinite;
+    z-index: 1;
+  }
+  .stamp::before, .stamp::after {
+    content: '';
+    position: absolute;
+    inset: 6px;
+    border: 1px solid currentColor;
+    border-radius: 50%;
+    opacity: 0.5;
+  }
+  .stamp::after { inset: 12px; opacity: 0.25; }
+  .stamp b { display: block; font-weight: 800; letter-spacing: 0.12em; font-size: 1.4em; margin-top: 2px; }
+  @keyframes stamp-breathe {
+    0%, 100% { transform: rotate(-7deg); }
+    50%      { transform: rotate(-4.5deg); }
+  }
+
+  /* ─── Generic section rhythm ─── */
+  main > section {
+    padding-top: clamp(96px, 14vw, 192px);
+    padding-bottom: clamp(96px, 14vw, 192px);
+  }
+  .section-head { max-width: 800px; margin-bottom: clamp(48px, 7vw, 88px); }
+  .section-head .eyebrow { margin-bottom: 16px; display: block; }
+  .section-title {
+    font-size: clamp(40px, 6.5vw, 96px);
+    line-height: 0.98;
+    letter-spacing: -0.025em;
+  }
+
+  /* ─── Trabajo (servicios fusionados) ─── */
+  .work__body {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: clamp(20px, 2.4vw, 36px);
+    max-width: 760px;
+    margin-left: auto;
+    font-size: clamp(18px, 2vw, 24px);
+    line-height: 1.55;
+    font-weight: 300;
+    color: var(--tinta);
+  }
+  .work__body strong { font-weight: 800; color: var(--petroleo); }
+  .work__body em { font-style: normal; color: var(--terracota); font-weight: 500; }
+
+  /* ─── Proceso ─── */
+  .process__list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 56px;
+  }
+  @media (min-width: 760px) {
+    .process__list {
+      grid-template-columns: repeat(2, 1fr);
+      column-gap: clamp(40px, 6vw, 96px);
+      row-gap: clamp(72px, 9vw, 120px);
+    }
+    /* Asimetría intencional — cada item respira distinto */
+    .process__list > li:nth-child(1) { margin-top: 0;     padding-right: 8%; }
+    .process__list > li:nth-child(2) { margin-top: 56px;  padding-left: 4%; }
+    .process__list > li:nth-child(3) { margin-top: -24px; padding-right: 12%; }
+    .process__list > li:nth-child(4) { margin-top: 24px;  padding-left: 8%; }
+  }
+  .process__list > li { max-width: 440px; }
+  .process__num {
+    display: inline-block;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--terracota);
+    letter-spacing: 0.10em;
+    font-variant-numeric: tabular-nums;
+    margin-bottom: 16px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--terracota);
+  }
+  .process__list h3 {
+    font-size: clamp(22px, 2.4vw, 28px);
+    line-height: 1.15;
+    margin-bottom: 12px;
+  }
+  .process__list p {
+    font-size: 16px;
+    line-height: 1.6;
+    font-weight: 300;
+    color: var(--tinta);
+  }
+
+  /* ─── Casos (empty state con personalidad) ─── */
+  .cases {
+    border-top: 1px solid var(--crema-deep);
+    border-bottom: 1px solid var(--crema-deep);
+  }
+  .cases__title {
+    font-size: clamp(34px, 5.5vw, 80px);
+    line-height: 1.04;
+    letter-spacing: -0.02em;
+    font-weight: 300;
+  }
+  .cases__title span { display: block; }
+  .cases__title span:last-child { font-weight: 800; }
+  .cases__note {
+    max-width: 540px;
+    font-size: clamp(16px, 1.8vw, 19px);
+    line-height: 1.55;
+    font-weight: 300;
+    color: var(--tinta);
+    margin-left: auto;
+    padding-top: 8px;
+  }
+  .cases__placeholder {
+    display: flex;
+    gap: 12px;
+    margin-top: 48px;
+    max-width: 540px;
+    margin-left: auto;
+  }
+  .cases__placeholder span {
+    flex: 1;
+    height: 4px;
+    background: var(--crema-deep);
+    border-radius: 999px;
+    position: relative;
+    overflow: hidden;
+  }
+  .cases__placeholder span::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, transparent, var(--terracota-soft) 50%, transparent);
+    transform: translateX(-100%);
+    animation: shimmer 3.6s var(--ease-soft) infinite;
+  }
+  .cases__placeholder span:nth-child(2)::after { animation-delay: 0.6s; }
+  .cases__placeholder span:nth-child(3)::after { animation-delay: 1.2s; }
+  @keyframes shimmer {
+    to { transform: translateX(100%); }
+  }
+
+  /* ─── Equipo (petroleum, números grandes) ─── */
+  .team {
+    background: var(--petroleo);
+    color: var(--crema);
+    padding-top: clamp(96px, 13vw, 192px);
+    padding-bottom: clamp(96px, 13vw, 192px);
+  }
+  .team .eyebrow { color: var(--terracota-soft); margin-bottom: 24px; display: block; }
+  .team__head h2 {
+    color: var(--crema);
+    font-size: clamp(36px, 5vw, 64px);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    max-width: 720px;
+  }
+  .team__head h2 em { font-style: normal; color: var(--terracota); }
+  .team__numbers {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 48px;
+    margin: clamp(56px, 8vw, 96px) 0 clamp(56px, 8vw, 88px);
+    border-top: 1px solid rgba(244, 241, 238, 0.18);
+    padding-top: clamp(40px, 6vw, 64px);
+  }
+  @media (min-width: 720px) {
+    .team__numbers {
+      grid-template-columns: repeat(3, 1fr);
+      gap: clamp(24px, 3vw, 48px);
+    }
+  }
+  .figure { display: flex; flex-direction: column; }
+  .figure__line {
+    display: flex;
+    align-items: baseline;
+    gap: 4px;
+  }
+  .figure__num {
+    font-size: clamp(96px, 16vw, 200px);
+    font-weight: 800;
+    color: var(--terracota);
+    line-height: 0.86;
+    letter-spacing: -0.04em;
+    font-variant-numeric: tabular-nums;
+    display: inline-block;
+  }
+  .figure__plus {
+    font-size: clamp(32px, 4vw, 48px);
+    font-weight: 300;
+    color: var(--terracota);
+    line-height: 1;
+    margin-left: 4px;
+    align-self: flex-start;
+    margin-top: clamp(10px, 1.5vw, 20px);
+  }
+  .figure__label {
+    font-size: 14.5px;
+    line-height: 1.45;
+    font-weight: 300;
+    color: var(--crema);
+    margin-top: 16px;
+    max-width: 220px;
+    opacity: 0.92;
+  }
+  .team__roles {
+    max-width: 720px;
+    font-size: clamp(17px, 1.9vw, 21px);
+    font-weight: 300;
+    line-height: 1.55;
+    color: var(--crema);
+    opacity: 0.92;
+  }
+  .team__roles strong { font-weight: 800; color: var(--crema); opacity: 1; }
+
+  /* ─── Contacto ─── */
+  .contact { background: var(--crema); }
+  .contact__head { max-width: 720px; margin-bottom: clamp(48px, 7vw, 88px); }
+  .contact__title {
+    font-size: clamp(40px, 6vw, 88px);
+    line-height: 0.98;
+    margin-bottom: 20px;
+  }
+  .contact__sub {
+    font-size: clamp(17px, 1.9vw, 21px);
+    line-height: 1.5;
+    font-weight: 300;
+    color: var(--tinta);
+    max-width: 540px;
+  }
+
+  .form {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: clamp(32px, 4vw, 48px) clamp(32px, 4vw, 56px);
+    max-width: 800px;
+  }
+  @media (min-width: 640px) {
+    .form { grid-template-columns: 1fr 1fr; }
+    .field--full,
+    .form__submit-row { grid-column: 1 / -1; }
+  }
+  .field { position: relative; display: flex; flex-direction: column; gap: 8px; padding-bottom: 1px; }
+  .field__label {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--gris);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  .field input,
+  .field textarea {
+    font: 500 18px 'Montserrat', sans-serif;
+    color: var(--petroleo);
+    background: transparent;
+    border: 0;
+    border-bottom: 1px solid var(--gris-soft);
+    padding: 8px 0 12px;
+    outline: none;
+    resize: none;
+    width: 100%;
+  }
+  .field textarea { min-height: 56px; line-height: 1.45; }
+  .field::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    height: 1px;
+    width: 0;
+    background: var(--terracota);
+    transition: width 380ms var(--ease);
+  }
+  .field:focus-within::after { width: 100%; }
+  .field.is-error::after { width: 100%; background: var(--terracota-deep); }
+  .field.is-error .field__label { color: var(--terracota-deep); }
+
+  .form__submit-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px 40px;
+    align-items: center;
+    padding-top: 16px;
+  }
+  .form__submit {
+    background: var(--petroleo);
+    color: var(--crema);
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 16px 26px;
+    border: 0;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    transition: background 280ms var(--ease), gap 280ms var(--ease);
+  }
+  .form__submit:hover { background: var(--petroleo-deep); gap: 18px; }
+  .form__submit span { transition: transform 280ms var(--ease); }
+  .form__submit:hover span { transform: translateX(4px); }
+  .form__alt {
+    font-size: 14px;
+    font-weight: 300;
+    color: var(--tinta);
+  }
+  .form__alt a {
+    font-weight: 500;
+    color: var(--terracota);
+    border-bottom: 1px solid currentColor;
+    padding-bottom: 1px;
+  }
+  .form__alt a:hover { color: var(--terracota-deep); }
+  .form__success {
+    grid-column: 1 / -1;
+    padding-top: 16px;
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--petroleo);
+    border-top: 1px solid var(--crema-deep);
+  }
+  .form__success.is-visible { display: block; }
+
+  /* ─── Footer ─── */
+  .site-foot {
+    background: var(--petroleo);
+    color: var(--crema);
+    padding-top: 56px;
+    padding-bottom: 36px;
+  }
+  .site-foot__inner {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 32px;
+    flex-wrap: wrap;
+  }
+  .site-foot__logo {
+    width: 88px;
+    height: 88px;
+    object-fit: contain;
+    display: block;
+  }
+  .site-foot__meta {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    text-align: right;
+    font-size: 13px;
+    font-weight: 300;
+    color: rgba(244, 241, 238, 0.62);
+  }
+  .site-foot__meta strong { color: var(--crema); font-weight: 500; }
+
+  /* ─── Reveal on scroll (custom curve) ─── */
+  .reveal {
+    /* Visible por defecto. JS aplica opacity:0 antes de observar y la animación las trae de vuelta. */
+    transition: opacity 720ms var(--ease), transform 720ms var(--ease);
+    transition-delay: var(--d, 0ms);
+  }
+  .reveal.is-in {
+    opacity: 1;
+    transform: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .reveal { opacity: 1; transform: none; }
+  }
+</style>
+</head>
+<body data-screen-label="Loop · Landing">
+
+  <header class="site shell">
+    <a href="#" class="site__brand" aria-label="Loop Consultores">
+      <img src="assets/loop-logo.png" alt="Loop Consultores">
+    </a>
+    <nav class="site__nav" aria-label="Navegación principal">
+      <a href="#trabajo">Lo que hacemos</a>
+      <a href="#proceso">Proceso</a>
+      <a href="#contacto">Contacto</a>
+      <a href="https://wa.me/5492494623102" class="wa" target="_blank" rel="noopener">+54 9 2494 62-3102</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- ════════════════════════════════════════════════════════════════════
+         HERO
+         ════════════════════════════════════════════════════════════════════ -->
+    <section class="hero shell">
+      <div class="hero__inner">
+        <p class="hero__kicker eyebrow reveal">Consultoría de gestión · Soluciones digitales</p>
+        <h1 class="hero__title reveal" style="--d:80ms">
+          <span class="hero__title-a">Ordenamos</span>
+          <span class="hero__title-b">tu negocio.</span>
+        </h1>
+        <p class="hero__lead reveal" style="--d:200ms">
+          Para que cada decisión que tomés esté apoyada en números <em>que entendés</em>.
+          No en intuición.
+        </p>
+        <a class="hero__cta reveal" href="#contacto" style="--d:320ms">
+          Empezar por una conversación
+          <span aria-hidden="true">↓</span>
+        </a>
+      </div>
+      <div class="stamp" aria-hidden="true">
+        Tandil
+        <b>2026</b>
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════════════════════════════════════════
+         TRABAJO
+         ════════════════════════════════════════════════════════════════════ -->
+    <section class="work shell" id="trabajo">
+      <header class="section-head reveal">
+        <span class="eyebrow">Lo que hacemos</span>
+        <h2 class="section-title">Una sola cosa.</h2>
+      </header>
+      <div class="work__body">
+        <p class="reveal" style="--d:80ms">
+          Entendemos tu estructura de costos real. Calculamos punto de equilibrio.
+          Diseñamos los sistemas internos que te faltan para que la información llegue
+          <em>clara</em>, a tiempo, y al lugar donde tomás decisiones.
+        </p>
+        <p class="reveal" style="--d:160ms">
+          <strong>Acompañamos.</strong> No entregamos plantillas. Las herramientas las
+          elegimos para cada caso; la metodología es siempre la misma — partir del proceso
+          real, no de una solución prefabricada.
+        </p>
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════════════════════════════════════════
+         PROCESO
+         ════════════════════════════════════════════════════════════════════ -->
+    <section class="process shell" id="proceso">
+      <header class="section-head reveal">
+        <span class="eyebrow">Cómo trabajamos</span>
+        <h2 class="section-title">Cuatro pasos, sin sorpresas.</h2>
+      </header>
+
+      <ol class="process__list">
+        <li class="reveal" style="--d:0ms">
+          <span class="process__num">01 · Conversamos</span>
+          <h3>Primero entendemos.</h3>
+          <p>Una reunión sin compromiso. Hablamos del negocio como está, no como debería estar. Nos contás lo que aprieta.</p>
+        </li>
+        <li class="reveal" style="--d:120ms">
+          <span class="process__num">02 · Diagnosticamos</span>
+          <h3>Relevamos lo que ya existe.</h3>
+          <p>Miramos costos, planillas, procesos y herramientas en uso. Te devolvemos qué priorizar y por qué — no una lista de quince pendientes.</p>
+        </li>
+        <li class="reveal" style="--d:80ms">
+          <span class="process__num">03 · Diseñamos a medida</span>
+          <h3>Armamos la solución.</h3>
+          <p>Sea un análisis, un sistema interno o un tablero. Cada decisión se justifica contra tu proceso real, no contra una plantilla.</p>
+        </li>
+        <li class="reveal" style="--d:200ms">
+          <span class="process__num">04 · Acompañamos</span>
+          <h3>Y nos quedamos.</h3>
+          <p>Iteramos según lo que aparece. La consultoría no termina en la entrega — termina cuando ya no nos necesitás.</p>
+        </li>
+      </ol>
+    </section>
+
+    <!-- ════════════════════════════════════════════════════════════════════
+         CASOS (placeholder con personalidad)
+         ════════════════════════════════════════════════════════════════════ -->
+    <section class="cases shell">
+      <header class="section-head reveal">
+        <span class="eyebrow">Casos</span>
+        <h2 class="cases__title">
+          <span>Algunos clientes</span>
+          <span>prefieren que no contemos.</span>
+        </h2>
+      </header>
+      <p class="cases__note reveal" style="--d:120ms">
+        Estamos juntando autorizaciones para publicar quién es quién. Si querés que te
+        compartamos referencias en privado, mencionalo en el mensaje y armamos una
+        conversación de a tres.
+      </p>
+      <div class="cases__placeholder reveal" aria-hidden="true" style="--d:240ms">
+        <span></span><span></span><span></span>
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════════════════════════════════════════
+         EQUIPO (petroleum bg)
+         ════════════════════════════════════════════════════════════════════ -->
+    <section class="team">
+      <div class="shell">
+        <header class="team__head reveal">
+          <span class="eyebrow">El equipo</span>
+          <h2>Cuatro años acompañando PyMEs argentinas <em>desde el interior.</em></h2>
+        </header>
+
+        <div class="team__numbers">
+          <article class="figure reveal" style="--d:0ms">
+            <div class="figure__line">
+              <span class="figure__num num-tabular" data-target="4">0</span>
+              <span class="figure__plus">+</span>
+            </div>
+            <p class="figure__label">años acompañando PyMEs</p>
+          </article>
+          <article class="figure reveal" style="--d:120ms">
+            <div class="figure__line">
+              <span class="figure__num num-tabular" data-target="15">0</span>
+              <span class="figure__plus">+</span>
+            </div>
+            <p class="figure__label">clientes activos en este momento</p>
+          </article>
+          <article class="figure reveal" style="--d:240ms">
+            <div class="figure__line">
+              <span class="figure__num num-tabular" data-target="10">0</span>
+              <span class="figure__plus">+</span>
+            </div>
+            <p class="figure__label">rubros distintos, mismos principios</p>
+          </article>
+        </div>
+
+        <p class="team__roles reveal" style="--d:360ms">
+          Un equipo de <strong>contadores públicos</strong>,
+          <strong>licenciados en administración</strong>,
+          <strong>licenciados en economía empresarial</strong> e
+          <strong>ingenieros en sistemas</strong> trabajando junto a cada cliente.
+        </p>
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════════════════════════════════════════
+         CONTACTO
+         ════════════════════════════════════════════════════════════════════ -->
+    <section class="contact shell" id="contacto">
+      <header class="contact__head reveal">
+        <span class="eyebrow">Hablemos</span>
+        <h2 class="contact__title">¿Empezamos por una conversación?</h2>
+        <p class="contact__sub">
+          Una primera reunión sin compromiso. Te respondemos por el canal que prefieras,
+          en menos de 24 horas hábiles.
+        </p>
+      </header>
+
+      <form class="form reveal" id="loop-form" novalidate>
+        <label class="field">
+          <span class="field__label">Tu nombre</span>
+          <input type="text" name="nombre" autocomplete="name" required>
+        </label>
+        <label class="field">
+          <span class="field__label">Tu negocio o rubro</span>
+          <input type="text" name="negocio" required>
+        </label>
+        <label class="field field--full">
+          <span class="field__label">¿En qué pensás que te podemos ayudar?</span>
+          <textarea name="mensaje" rows="2" required></textarea>
+        </label>
+        <div class="form__submit-row">
+          <button type="submit" class="form__submit">
+            Enviar mensaje
+            <span aria-hidden="true">→</span>
+          </button>
+          <p class="form__alt">
+            O escribinos directo por
+            <a href="https://wa.me/5492494623102" target="_blank" rel="noopener">WhatsApp</a>.
+          </p>
+        </div>
+        <p class="form__success" id="loop-success" hidden>
+          Listo. Abrimos un WhatsApp con tu mensaje precargado — sólo tenés que tocar enviar.
+        </p>
+      </form>
+    </section>
+
+  </main>
+
+  <!-- ════════════════════════════════════════════════════════════════════
+       FOOTER
+       ════════════════════════════════════════════════════════════════════ -->
+  <footer class="site-foot">
+    <div class="site-foot__inner shell">
+      <img class="site-foot__logo" src="assets/loop-logo-on-petroleo-cream.png" alt="Loop Consultores">
+      <div class="site-foot__meta">
+        <p><strong>Loop Consultores</strong></p>
+        <p>Tandil · Buenos Aires · Argentina</p>
+        <p>© 2026 · Todos los derechos reservados</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // ─── Reveal on scroll ──────────────────────────────────────────────
+    try {
+      const reveals = document.querySelectorAll('.reveal');
+      // Hide via inline style only AFTER confirming JS works — so if JS fails, content stays visible.
+      reveals.forEach(el => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(14px)';
+      });
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach(e => {
+          if (e.isIntersecting) {
+            e.target.style.opacity = '';
+            e.target.style.transform = '';
+            e.target.classList.add('is-in');
+            io.unobserve(e.target);
+          }
+        });
+      }, { threshold: 0.08, rootMargin: '0px 0px -8% 0px' });
+      reveals.forEach(el => io.observe(el));
+
+      // Failsafe — si por cualquier razón el observer no dispara, mostrar todo a los 2.5s.
+      setTimeout(() => {
+        document.querySelectorAll('.reveal').forEach(el => {
+          el.style.opacity = '';
+          el.style.transform = '';
+          el.classList.add('is-in');
+        });
+      }, 2500);
+    } catch (err) {
+      console.warn('Reveal setup failed:', err);
+    }
+
+    // ─── Counters ──────────────────────────────────────────────────────
+    const counters = document.querySelectorAll('.figure__num');
+    const countIO = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        const el = entry.target;
+        const target = +el.dataset.target;
+        const duration = 1400;
+        const t0 = performance.now();
+        const tick = (now) => {
+          const t = Math.min(1, (now - t0) / duration);
+          // cubic-out
+          const eased = 1 - Math.pow(1 - t, 3);
+          el.textContent = Math.round(eased * target);
+          if (t < 1) requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+        countIO.unobserve(el);
+      });
+    }, { threshold: 0.5 });
+    counters.forEach(c => countIO.observe(c));
+
+    // ─── Form → WhatsApp prefill ──────────────────────────────────────
+    const form = document.getElementById('loop-form');
+    const success = document.getElementById('loop-success');
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const data = new FormData(form);
+      const nombre = (data.get('nombre') || '').trim();
+      const negocio = (data.get('negocio') || '').trim();
+      const mensaje = (data.get('mensaje') || '').trim();
+
+      // simple inline validation
+      let invalid = false;
+      ['nombre', 'negocio', 'mensaje'].forEach((name, i) => {
+        const field = form.elements[name].closest('.field');
+        const val = (data.get(name) || '').trim();
+        field.classList.toggle('is-error', !val);
+        if (!val) invalid = true;
+      });
+      if (invalid) {
+        form.querySelector('.is-error input, .is-error textarea')?.focus();
+        return;
+      }
+
+      const text = `Hola Loop, soy ${nombre} (${negocio}).\n\n${mensaje}`;
+      const url = `https://wa.me/5492494623102?text=${encodeURIComponent(text)}`;
+      window.open(url, '_blank', 'noopener');
+      success.hidden = false;
+      success.classList.add('is-visible');
+    });
+    // Clear error on input
+    form.querySelectorAll('input, textarea').forEach(el => {
+      el.addEventListener('input', () => {
+        el.closest('.field').classList.remove('is-error');
+      });
+    });
+  </script>
+</body>
+</html>
